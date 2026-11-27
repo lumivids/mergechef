@@ -1,0 +1,76 @@
+# Renders the Hagia Sophia 3D video (hagia-render/index.html) on GitHub's machines, in parallel slices,
+# then joins the slices, adds the final audio and publishes the MP4 as a pre-release asset.
+name: hagia-render
+on:
+  push:
+    branches: [claude/great-dirac-6oovlm]
+    paths: ['hagia-render/**', '.github/workflows/hagia-render.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+env:
+  PARTS: 60
+  SAMPLES: 16
+jobs:
+  frames:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        part: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: hagia-render
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Chromium and ffmpeg
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          cd hagia-render && npm init -y >/dev/null && npm i playwright@1.63.0 && npx playwright install --with-deps chromium
+      - name: Render slice
+        working-directory: hagia-render
+        run: |
+          python3 -m http.server 8000 >/dev/null 2>&1 &
+          sleep 2
+          node render.mjs ${{ matrix.part }} $PARTS $SAMPLES
+      - uses: actions/upload-artifact@v4
+        with:
+          name: seg-${{ matrix.part }}
+          path: hagia-render/seg_*.mp4
+          retention-days: 14
+  assemble:
+    needs: frames
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: hagia-render
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: seg-*
+          merge-multiple: true
+          path: segs
+      - name: Join slices and add audio
+        run: |
+          ls segs | sort | sed "s#^#file 'segs/#; s#\$#'#" > list.txt
+          wc -l list.txt
+          ffmpeg -y -loglevel error -f concat -safe 0 -i list.txt -c copy video.mp4
+          ffmpeg -y -loglevel error -i video.mp4 -i hagia-render/hagia_audio_final.flac -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -shortest -movflags +faststart hagia_sophia_3d.mp4
+          ffprobe -v error -show_entries format=duration:stream=codec_name,width,height,nb_frames -of compact hagia_sophia_3d.mp4
+          ls -la hagia_sophia_3d.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hagia_sophia_3d
+          path: hagia_sophia_3d.mp4
+          retention-days: 30
+      - name: Publish as pre-release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG=hagia-sophia-render-${{ github.run_number }}
+          gh release create "$TAG" hagia_sophia_3d.mp4 --repo ${{ github.repository }} --target ${{ github.sha }} --prerelease --title "Hagia Sophia 3D (render ${{ github.run_number }})" --notes "8:02, 1920x1080, 30 fps, ${{ env.SAMPLES }} samples per frame."
