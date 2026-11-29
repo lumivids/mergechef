@@ -874,7 +874,7 @@ const BEATS = [
   { id: "hook", s: 0.27, e: 31.11, words: "For almost a thousand years, it was the largest church in the world. It has been a cathedral, a mosque, a museum, and a mosque again. Its dome fell, and was raised again. It has survived earthquakes, fires, riots and conquests. Its name means Holy Wisdom. And its story begins long before the building you see today. This is Hagia Sophia, fifteen hundred years in three dimensions.",
     cue: { largest: 3.87, cathedral: 7.14, mosque1: 8.51, museum: 9.39, mosque2: 10.69, dome: 12.25, fell: 12.50, survived: 15.46, name: 20.19, before: 23.76, this: 26.72, years: 28.26 } },
   { id: "first", s: 32.45, e: 53.19, words: "In the fourth century, Constantinople was the new capital of the Roman Empire. On a hill near the imperial palace, a great church was dedicated in the year 360. It was called Hagia Sophia: Holy Wisdom. It was a long basilica with a wooden roof, the kind of church Romans had been building for decades.",
-    cue: { century: 32.79, hill: 38.28, great: 40.32, y360: 42.59, called: 45.49, basilica: 48.61, wooden: 49.55, roof: 49.86 } },
+    cue: { century: 32.79, constantinople: 33.86, capital: 35.27, hill: 38.28, great: 40.32, y360: 42.59, called: 45.49, basilica: 48.61, wooden: 49.55, roof: 49.86 } },
   { id: "burn1", s: 54.21, e: 63.69, words: "And wood burns. It did not last. In 404, during riots over the exile of the patriarch John Chrysostom, the church burned.",
     cue: { burns: 54.86, y404: 57.39, burned: 63.24 } },
   { id: "second", s: 64.65, e: 88.24, words: "A second church was dedicated in 415. It stood for more than a century, until January 532, when the Nika riots tore through the city. Rival factions from the Hippodrome, the chariot-racing fans of the Blues and the Greens, turned against the emperor. For days, much of the centre of Constantinople went up in flames, including Hagia Sophia.",
@@ -890,9 +890,9 @@ const BEATS = [
   { id: "repairs", s: 214.26, e: 240.63, words: "The dome would be damaged again. After an earthquake in 989, the Armenian architect Trdat was brought in to repair it, and the church reopened in 994. Part of it fell again in 1346. Each time, it was repaired and reinforced. For nearly a thousand years, until Seville Cathedral was finished in 1520, Hagia Sophia was the largest cathedral in the world.",
     cue: { damaged: 215.08, y989: 218.16, trdat: 220.92, y994: 224.69, y1346: 227.49, reinforced: 230.58, seville: 233.16, y1520: 235.43, largest: 238.82 } },
   { id: "crusade", s: 241.36, e: 259.20, words: "In 1204, the armies of the Fourth Crusade turned on Constantinople and sacked the city. Hagia Sophia was looted, and for more than half a century it served as a Latin Catholic cathedral. In 1261, the Byzantines took back their capital, and their great church.",
-    cue: { y1204: 241.55, sacked: 246.39, looted: 248.80, latin: 252.07, y1261: 254.44, great: 258.66 } },
+    cue: { y1204: 241.55, armies: 243.49, crusade: 244.45, sacked: 246.39, looted: 248.80, latin: 252.07, y1261: 254.44, great: 258.66 } },
   { id: "mosque", s: 262.52, e: 294.20, words: "On the twenty-ninth of May, 1453, the Ottoman sultan Mehmed the Second took Constantinople. Hagia Sophia became a mosque. A wooden minaret was added outside, and inside a mihrab, a niche facing Mecca, and a great chandelier. Over the next centuries, minarets rose at its corners, and new buttresses were added to hold the old walls. Many of its Christian mosaics were covered with plaster. Its dome became a model for Ottoman architecture.",
-    cue: { y1453: 264.00, mehmed: 266.88, became: 272.18, wooden: 273.05, mihrab: 276.67, chandelier: 279.62, minarets: 282.55, corners: 283.93, buttresses: 284.85, mosaics: 288.99, plaster: 290.38, model: 292.29 } },
+    cue: { y1453: 264.00, ottoman: 265.43, took: 268.33, mehmed: 266.88, became: 272.18, wooden: 273.05, mihrab: 276.67, chandelier: 279.62, minarets: 282.55, corners: 283.93, buttresses: 284.85, mosaics: 288.99, plaster: 290.38, model: 292.29 } },
   { id: "blue", s: 294.58, e: 321.24, words: "Across the square, the Sultan Ahmed Mosque, the Blue Mosque, was built between 1609 and 1617. In 1847, Sultan Abdülmecid brought in the Swiss-Italian architects Gaspare and Giuseppe Fossati for a major restoration. They uncovered many of the old mosaics and drew them before covering them again. And eight huge calligraphic roundels were hung in the nave. They are still there today.",
     cue: { square: 295.17, blue: 296.73, y1609: 297.90, y1617: 299.86, y1847: 302.47, fossati: 308.93, uncovered: 311.96, covering: 314.81, eight: 316.40, roundels: 317.93, nave: 319.46, still: 320.22 } },
   { id: "museum", s: 322.56, e: 353.32, words: "In 1934, the new Turkish Republic decided to turn Hagia Sophia into a museum. It opened to the public on the first of February, 1935. From the early 1930s, restorers led by the American Thomas Whittemore uncovered mosaics that had been hidden for centuries: emperors and empresses, the Virgin and Child, and Christ. In 1985, the historic areas of Istanbul, including Hagia Sophia, became a UNESCO World Heritage Site.",
@@ -926,9 +926,12 @@ const BEATS = [
 
   // When each part of the model exists, is built, burns or is named. [t, value] keys, read by K.track.
   const T = {
-    hookOut: [B.hook.e + 0.8, B.hook.e + 4.6],                       // today's building sinks into the board in the pause
+    hookDome: [0, 2.4],                                                 // v2: the dome rises on frame one
+    hookOut: [B.hook.e + 0.8, B.hook.e + 4.6],
+    skeleton: [C('first', 'constantinople') - L0, C('first', 'capital') + 1.6],   // v2: the capital's street, hippodrome and palace draw in                       // today's building sinks into the board in the pause
     b1: { build: [C('first', 'great') - 0.4, C('first', 'y360') + 0.3], roofFire: C('burn1', 'burns') - L0, fire: C('burn1', 'y404') - L0, fall: [B.burn1.e - 1.6, B.burn1.e + 0.4] },
-    b2: { build: [C('second', 'second') - 0.3, C('second', 'y415') + 0.4], fire: C('second', 'flames') - 3.6, fall: [B.second.e - 1.4, B.second.e + 0.8] },
+    b2: { build: [C('second', 'second') - 0.3, C('second', 'y415') + 0.4], fire: C('second', 'flames') - 3.6, fall: [B.second.e - 1.4, B.second.e + 0.8], clear: [C('justinian', 'weeks') - L0, C('justinian', 'feb532') + 0.6] },   // v2: ruins smoulder through the breather, cleared 'weeks later'
+    geom: { square: [C('justinian', 'anthemius') - L0, C('justinian', 'anthemius') + 1.3], diag: [C('justinian', 'isidore') - L0, C('justinian', 'isidore') + 1.1], inner: [C('justinian', 'math') - L0, C('justinian', 'math') + 1.8], outer: [C('justinian', 'geometry') - L0, C('justinian', 'geometry') + 1.9], off: C('justinian', 'plan') - L0 },
     hipp: [C('second', 'hippodrome') - L0, C('second', 'flames') - 4.0],
     riotRun: [C('second', 'flames') - 4.2, C('second', 'flames') - 0.6],
     city1: [C('second', 'flames') - 4.0, B.second.e + 0.6],          // the centre burns in the Nika riot
@@ -939,9 +942,11 @@ const BEATS = [
     ring: [C('build', 'domeword') - 0.2, C('build', 'speed') + 0.4],
     dome1: [C('build', 'speed') - 1.6, C('build', 'speed') + 1.3],
     cross: C('build', 'inaug') - L0,
-    section: { open: [B.structure.s - 0.2, C('structure', 'corners') + 0.2], close: [C('repairs', 'reinforced') - L0, C('repairs', 'reinforced') + 1.4] },
+    section: { open: [BREATHS[2].t0 + 3.5, BREATHS[2].t1 + 0.2], close: [C('repairs', 'reinforced') - L0, C('repairs', 'reinforced') + 1.4] },
     hi: { piers: C('structure', 'piers') - L0, arches: C('structure', 'arches') - L0, pend: C('structure', 'pendentives') - L0, circle: C('structure', 'circle') - L0, dome: C('structure', 'dome') - L0, windows: C('structure', 'windows') - L0, half: C('structure', 'halfdomes') - L0, open: C('structure', 'open') - L0, off: B.collapse.s - 0.2 },
     dims: { d31: C('structure', 'm31') - L0, h55: C('structure', 'm50') - L0, off: C('structure', 'windows') - 0.6 },
+    shafts: [C('structure', 'windows') - L0, BREATHS[3].t1],             // v2: light through the 40 windows
+    shallow: [C('collapse', 'shallow') - L0, C('collapse', 'collapsed') - 0.4],   // v2: a dimension shows how shallow the first dome was
     quakes: [C('collapse', 'y553') - L0, C('collapse', 'y557') - L0],
     dome1Fall: [C('collapse', 'collapsed') - L0, C('collapse', 'collapsed') + 1.1],
     dome2: [C('collapse', 'isidore') - L0, C('collapse', 'taller') + 0.5],
@@ -949,24 +954,27 @@ const BEATS = [
     r989: [C('repairs', 'y989') - L0, C('repairs', 'y994') + 0.6],
     r1346: [C('repairs', 'y1346') - L0, C('repairs', 'reinforced') - 0.2],
     reinforce: [C('repairs', 'reinforced') - L0, C('repairs', 'seville') - 0.4],
+    fleet: [BREATHS[4].t0 + 1.2, C('crusade', 'sacked') - L0],          // v2: the crusader fleet comes in from the Golden Horn
     sack: [C('crusade', 'sacked') - L0, C('crusade', 'latin') + 0.5],
+    conquest: [C('mosque', 'ottoman') - L0, C('mosque', 'took') + 0.8],   // v2: the Ottoman army comes in from the land walls
     crescent: C('mosque', 'became') - L0,
     woodMinaret: [C('mosque', 'wooden') - L0, C('mosque', 'minarets') + 1.0],
     minarets: [C('mosque', 'minarets') - L0, C('mosque', 'buttresses') + 0.2],
     obut: [C('mosque', 'buttresses') - L0, C('mosque', 'buttresses') + 1.6],
     modelRun: [C('mosque', 'model') - L0, C('blue', 'blue') - 0.2],
     blue: [C('blue', 'blue') - L0, C('blue', 'y1617') + 0.4],
-    lid: { open: [C('blue', 'y1847') - L0, C('blue', 'y1847') + 2.2], close: [B.blue.e + 0.1, B.museum.s - 0.1] },
+    lid: { open: [C('blue', 'y1847') - L0, C('blue', 'y1847') + 2.2], close: [B.blue.e + 0.1, B.museum.s - 0.1] },   // v2: opens the section again, for an interior view
+    mosaics: [C('blue', 'uncovered') - L0, C('blue', 'covering') - L0],
     roundels: [C('blue', 'eight') - L0, C('blue', 'nave') + 0.3],
     visitors: [C('museum', 'opened') - L0, C('museum', 'y1985') - 0.5],
     unesco: [C('museum', 'unesco') - 2.7, C('museum', 'unesco') + 0.6],
     prayers: [C('today', 'prayers') - L0, C('today', 'visitors') + 1.0],
-    close: { footprints: C('close', 'three') - L0, dome: C('close', 'dome') - L0 },
+    close: { footprints: C('close', 'three') - L0, dome: C('close', 'dome') - L0, down: [C('close', 'centuries') + 0.6, C('close', 'three') + 0.2], up: [C('close', 'dome') - L0, C('close', 'rose') + 0.9] },
   };
 
   // The big year in the corner and the marker on the ruler: [time, year shown]
   const YEARS = [[0, 'TODAY'], [B.hook.e + 4.6, '300s'], [C('first', 'y360') - L0, '360'], [C('burn1', 'y404') - L0, '404'], [C('second', 'y415') - L0, '415'], [C('second', 'y532') - L0, '532'],
-    [C('build', 'y537') - L0, '537'], [C('collapse', 'y553') - L0, '553'], [C('collapse', 'y557') - L0, '557'], [C('collapse', 'y558') - L0, '558'], [C('collapse', 'y562') - L0, '562'],
+    [C('build', 'y537') - L0, '537'], [C('collapse', 'y553') - L0, '553'], [C('collapse', 'y557') - L0, '557'], [C('collapse', 'collapsed') - L0, '558'], [C('collapse', 'isidore') - L0, '562'],
     [C('repairs', 'y989') - L0, '989'], [C('repairs', 'y994') - L0, '994'], [C('repairs', 'y1346') - L0, '1346'], [C('crusade', 'y1204') - L0, '1204'], [C('crusade', 'y1261') - L0, '1261'],
     [C('mosque', 'y1453') - L0, '1453'], [C('mosque', 'minarets') - L0, '1500s'], [C('blue', 'y1609') - L0, '1609'], [C('blue', 'y1617') - L0, '1617'], [C('blue', 'y1847') - L0, '1847'],
     [C('museum', 'y1934') - L0, '1934'], [C('museum', 'feb1935') - L0, '1935'], [C('museum', 'y1985') - L0, '1985'], [C('today', 'y2020') - L0, '2020'], [B.close.s - L0, 'TODAY']];
@@ -985,7 +993,8 @@ const BEATS = [
     { p: 'dome', name: 'THE DOME', note: 'fell in 558, rose again', at: C('hook', 'dome') - L0, out: C('hook', 'name') - 0.6, off: [-520, -150] },
     { p: 'west', name: 'HAGIA SOPHIA', note: '“Holy Wisdom”', at: C('hook', 'name') - L0, out: B.hook.e, off: [-420, 160] },
 
-    { p: 'palace', name: 'GREAT PALACE', note: 'the emperor’s home', at: C('first', 'hill') + 0.4, out: C('first', 'called') - 0.3, off: [90, -180] },
+    { p: 'mese', name: 'CONSTANTINOPLE', note: 'new capital of Rome', at: C('first', 'constantinople') - L0, out: C('first', 'hill') - 0.3, off: [-200, -230] },
+    { p: 'palace', name: 'GREAT PALACE', note: 'the emperor’s home', at: C('first', 'hill') + 0.4, out: C('first', 'called') - 0.3, off: [-250, -230] },
     { p: 'b1', name: 'FIRST CHURCH', note: 'dedicated 360', at: C('first', 'y360') - L0, out: B.first.e - 0.4, off: [-480, -200] },
     { p: 'b1roof', name: 'WOODEN ROOF', note: 'a long basilica', at: C('first', 'wooden') - L0, out: C('burn1', 'burned') + 0.3, off: [180, -190] },
     { p: 'b1', name: '404', note: 'burned in riots', at: C('burn1', 'y404') - L0, out: B.burn1.e + 0.6, off: [-460, -150] },
@@ -994,6 +1003,8 @@ const BEATS = [
     { p: 'hipp', name: 'HIPPODROME', note: 'Blues and Greens', at: C('second', 'hippodrome') - L0, out: C('second', 'flames') - 0.5, off: [-120, -260] },
     { p: 'b2', name: 'NIKA RIOT', note: 'January 532', at: C('second', 'nika') - L0, out: B.second.e + 0.7, off: [200, -230] },
 
+    { p: 'compassA', name: 'ANTHEMIUS', note: 'a mathematician', at: C('justinian', 'anthemius') - L0, out: T.geom.off - 0.3, off: [-520, -140] },
+    { p: 'compassB', name: 'ISIDORE', note: 'geometry, mechanics', at: C('justinian', 'isidore') - L0, out: T.geom.off - 0.3, off: [160, -200] },
     { p: 'planCorner', name: 'A RECTANGLE', note: 'the church below', at: C('justinian', 'plan') - L0, out: B.justinian.e + 0.6, off: [-470, 130] },
     { p: 'planDome', name: 'A VAST DOME', note: 'over it', at: C('justinian', 'dome') - L0, out: B.justinian.e + 0.6, off: [150, -230] },
 
@@ -1009,25 +1020,29 @@ const BEATS = [
     { p: 'halfE', name: 'HALF-DOMES', note: 'east and west, take the push', at: T.hi.half, out: T.hi.open, off: [180, 120] },
     { p: 'nave', name: 'NO COLUMNS', note: 'one open space', at: T.hi.open, out: B.structure.e + 0.6, off: [-180, 200] },
 
-    { p: 'domeTop', name: '558', note: 'the dome collapses', at: C('collapse', 'collapsed') - L0, out: C('collapse', 'isidore') - 0.3, off: [170, -130] },
-    { p: 'domeTop', name: '562', note: 'steeper, ribbed, taller', at: C('collapse', 'steeper') - L0, out: B.collapse.e + 0.4, off: [170, -130] },
+    { p: 'domeTop', name: 'TOO SHALLOW', note: 'the dome of 537', at: C('collapse', 'shallow') - L0, out: C('collapse', 'collapsed') - 0.5, off: [170, -130] },
+    { p: 'domeTop', name: 'COLLAPSE', note: '7 May 558', at: C('collapse', 'collapsed') - L0, out: C('collapse', 'isidore') - 0.3, off: [170, -130] },
+    { p: 'domeTop', name: 'NEW DOME', note: 'steeper, ribbed, taller', at: C('collapse', 'steeper') - L0, out: B.collapse.e + 0.4, off: [170, -130] },
 
-    { p: 'archW', name: '989', note: 'earthquake · Trdat repairs', at: C('repairs', 'y989') - L0, out: C('repairs', 'y1346') - 0.4, off: [-470, -170] },
+    { p: 'archW', name: 'EARTHQUAKE', note: '989 · Trdat repairs', at: C('repairs', 'y989') - L0, out: C('repairs', 'y1346') - 0.4, off: [-470, -170] },
     { p: 'archE', name: '1346', note: 'part of the dome falls', at: C('repairs', 'y1346') - L0, out: C('repairs', 'seville') - 0.3, off: [170, -170] },
     { p: 'domeTop', name: 'LARGEST CATHEDRAL', note: 'until Seville, 1520', at: C('repairs', 'seville') - L0, out: B.repairs.e + 0.5, off: [170, -120] },
 
-    { p: 'city', name: '1204', note: 'Fourth Crusade sacks the city', at: C('crusade', 'y1204') - L0, out: C('crusade', 'looted') - 0.3, off: [-200, -230] },
+    { p: 'fleet', name: 'FOURTH CRUSADE', note: 'by sea, 1204', at: C('crusade', 'y1204') - L0, out: C('crusade', 'sacked') - 0.3, off: [-200, -210] },
+    { p: 'city', name: 'SACKED', note: 'the city is looted', at: C('crusade', 'sacked') - L0, out: C('crusade', 'looted') - 0.3, off: [-200, -230] },
     { p: 'west', name: 'LATIN CATHEDRAL', note: '1204–1261', at: C('crusade', 'latin') - L0, out: C('crusade', 'y1261') - 0.2, off: [-470, -160] },
     { p: 'west', name: '1261', note: 'back to the Byzantines', at: C('crusade', 'y1261') - L0, out: B.crusade.e + 0.6, off: [-470, -160] },
 
-    { p: 'domeTop', name: 'MOSQUE', note: '29 May 1453', at: C('mosque', 'became') - L0, out: C('mosque', 'minarets') - 0.4, off: [170, -120] },
+    { p: 'wall', name: 'CONQUEST', note: '29 May 1453 · Mehmed II', at: C('mosque', 'ottoman') - L0, out: C('mosque', 'became') - 0.3, off: [60, -220] },
+    { p: 'domeTop', name: 'MOSQUE', note: 'from 1453', at: C('mosque', 'became') - L0, out: C('mosque', 'minarets') - 0.4, off: [170, -120] },
     { p: 'woodMin', name: 'WOODEN MINARET', note: 'the first one', at: C('mosque', 'wooden') - L0, out: C('mosque', 'minarets') - 0.4, off: [-470, -200] },
     { p: 'apse', name: 'MIHRAB', note: 'inside, facing Mecca', at: C('mosque', 'mihrab') - L0, out: C('mosque', 'minarets') - 0.4, off: [150, 150] },
     { p: 'minSE', name: 'MINARETS', note: 'one at each corner', at: C('mosque', 'minarets') - L0, out: B.mosque.e - 0.2, off: [120, 60] },
     { p: 'obut', name: 'BUTTRESSES', note: 'to hold the old walls', at: C('mosque', 'buttresses') - L0, out: B.mosque.e - 0.2, off: [-430, 130] },
 
     { p: 'blue', name: 'BLUE MOSQUE', note: '1609–1617', at: C('blue', 'blue') - L0, out: C('blue', 'y1847') - 0.4, off: [180, -230] },
-    { p: 'west', name: 'FOSSATI', note: 'restoration, 1847–49', at: C('blue', 'fossati') - L0, out: C('blue', 'eight') - 0.4, off: [-470, -160] },
+    { p: 'naveIn', name: 'FOSSATI', note: 'restoration, 1847–49', at: C('blue', 'fossati') - L0, out: C('blue', 'uncovered') - 0.3, off: [-470, 160] },
+    { p: 'mosaic', name: 'MOSAICS', note: 'uncovered, drawn, covered', at: C('blue', 'uncovered') - L0, out: C('blue', 'eight') - 0.3, off: [170, -170] },
     { p: 'roundel', name: '8 ROUNDELS', note: 'calligraphy, still there', at: C('blue', 'eight') - L0, out: B.blue.e + 0.8, off: [190, -200] },
 
     { p: 'west', name: 'MUSEUM', note: 'opened 1 Feb 1935', at: C('museum', 'opened') - L0, out: C('museum', 'whittemore') - 0.4, off: [-470, -170] },
@@ -1037,6 +1052,9 @@ const BEATS = [
     { p: 'west', name: '10 JULY 2020', note: 'court annuls the 1934 decision', at: C('today', 'jul10') - L0, out: C('today', 'prayers') - 0.4, off: [-480, -170] },
     { p: 'west', name: '24 JULY 2020', note: 'Friday prayers again', at: C('today', 'prayers') - L0, out: B.today.e + 0.4, off: [-480, -170] },
     { p: 'gallery', name: 'MOSAICS', note: 'curtained during prayers', at: C('today', 'curtains') - L0, out: B.today.e + 0.6, off: [170, -200] },
+    { p: 'fp1', name: '360', note: 'first church', at: C('close', 'three') - L0, out: C('close', 'dome') - 0.3, off: [-430, 150] },
+    { p: 'fp2', name: '415', note: 'second church', at: C('close', 'three') + 0.25, out: C('close', 'dome') - 0.3, off: [-470, -190] },
+    { p: 'fp3', name: '537', note: 'Justinian’s', at: C('close', 'three') + 0.5, out: C('close', 'dome') - 0.3, off: [200, -170] },
   ];
   // number the labels within each beat
   { let last = null, n = 0; for (const l of LABELS) { const b = BEATS.find((x) => l.at >= x.s - 1.5 && l.at <= x.e + 1.5) || {}; if (b.id !== last) { last = b.id; n = 0; } l.n = ++n; } }
@@ -1163,10 +1181,14 @@ const BEATS = [
       // the city: small white blocks around the hill (schematic, the same through the centuries)
       const rc = K.rng('city'), HOUSES = [];
       const freeAt = (x, z) => !(Math.abs(x - 0) < 6.0 && Math.abs(z) < 5.4) && !(x > -1.2 && x < 4.6 && z > 7.0 && z < 14.6) && !(Math.abs(x - HIPP.cx) < HIPP.L / 2 + 0.8 && Math.abs(z - HIPP.cz) < HIPP.W / 2 + 0.7) && !(x < -5.6 && x > -7.6 && z < 6.5);
-      for (let i = 0; HOUSES.length < 300 && i < 6000; i++) {
-        const x = rc.range(BOARD.x0 + 0.8, BOARD.x1 - 0.8), z = rc.range(BOARD.z0 + 1.6, BOARD.z1 - 0.8);
-        if (!freeAt(x, z) || HOUSES.some((h) => Math.hypot(h.x - x, h.z - z) < 0.75)) continue;
-        HOUSES.push({ x, z, w: rc.range(0.28, 0.55), d: rc.range(0.28, 0.5), h: rc.range(0.18, 0.45), r: rc.range(-0.3, 0.3), k: rc(), dist: Math.hypot(x, z) });
+      // v2: houses sit in blocks along a street grid (streets 0.6 wide, blocks 2.2), so the city reads as a city, not noise
+      for (let bx = BOARD.x0 + 0.9; bx < BOARD.x1 - 1.0; bx += 2.2) for (let bz = BOARD.z0 + 1.8; bz < BOARD.z1 - 1.0; bz += 2.2) {
+        for (const [lx, lz] of [[0.42, 0.42], [1.18, 0.42], [0.42, 1.18], [1.18, 1.18]]) {
+          if (rc() > 0.62) continue;
+          const x = bx + lx + rc.range(-0.05, 0.05), z = bz + lz + rc.range(-0.05, 0.05);
+          if (!freeAt(x, z) || Math.hypot(x, z) < 7.4) continue;
+          HOUSES.push({ x, z, w: rc.range(0.42, 0.66), d: rc.range(0.42, 0.66), h: rc.range(0.16, 0.42), r: rc.range(-0.03, 0.03), k: rc(), dist: Math.hypot(x, z) });
+        }
       }
       const houses = new THREE.InstancedMesh(K.roundedBox(1, 1, 1, 0.04, 1), white('plaster'), HOUSES.length);
       houses.castShadow = houses.receiveShadow = true; scene.add(houses);
@@ -1332,12 +1354,31 @@ const BEATS = [
       const rdParts = RD.map((m, i) => { const P = part('rd' + i); m.material = P.mat('paper'); P.meshes.push(m); roundels.meshes.splice(roundels.meshes.indexOf(m), 1); return P; });
 
       // ---- visitors / worshippers: accent dots walking in through the west doors
-      const PATH = poly([[-14.5, 0.07, 6.5], [-11, 0.07, 4.2], [-7.6, 0.07, 1.6], [-5.6, 0.07, 0.3], [-4.5, 0.07, 0]]);
+      const PATH = poly([[-10.6, 0.08, 5.2], [-8.4, 0.08, 3.4], [-6.6, 0.08, 1.5], [-5.4, 0.08, 0.3], [-4.5, 0.08, 0]]);
       const PLEN = PATH.getLength(), NDOT = 70;
-      const dots = new THREE.InstancedMesh(new THREE.SphereGeometry(0.07, 12, 8), new THREE.MeshBasicMaterial({ color: accent.clone().multiplyScalar(1.6) }), NDOT);
+      const dots = new THREE.InstancedMesh(new THREE.SphereGeometry(0.1, 12, 8), new THREE.MeshBasicMaterial({ color: accent.clone().multiplyScalar(1.6) }), NDOT);
       dots.frustumCulled = false; scene.add(dots);
       // ---- quake rings on the board
       const quake = [0, 1].map(() => { const m = put(new THREE.TorusGeometry(1, 0.035, 6, 120), new THREE.MeshBasicMaterial({ color: accent.clone().multiplyScalar(1.4), transparent: true }), [0, 0.03, 0], [Math.PI / 2, 0, 0]); m.castShadow = m.receiveShadow = false; return m; });
+
+      // ---- v2: Justinian's geometry — a drawing compass that stands on the board and draws the circles
+      const compass = new THREE.Group(); scene.add(compass);
+      const legGeo = K.roundedBox(0.07, 1, 0.07, 0.02, 1), legA = put(legGeo, white('paper'), [0, 0, 0], null, compass), legB = put(legGeo, white('paper'), [0, 0, 0], null, compass);
+      const hingeM = put(new THREE.SphereGeometry(0.1, 16, 10), white('foam'), [0, 0, 0], null, compass);
+      const LEG = 2.9, yUp = new THREE.Vector3(0, 1, 0), tA = new THREE.Vector3(), tB = new THREE.Vector3(), tC = new THREE.Vector3();
+      const between = (m, a, b) => { tA.copy(b).sub(a); const L = tA.length(); m.position.copy(a).addScaledVector(tA, 0.5); m.quaternion.setFromUnitVectors(yUp, tA.normalize()); m.scale.set(1, L, 1); };
+      // ---- v2: light through the 40 windows, seen inside the section (additive, no shadows)
+      const shaftM = new THREE.MeshBasicMaterial({ color: '#fff1d6', transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, clippingPlanes: [secS] });
+      const shafts = [];
+      for (let i = 0; i < 9; i++) {
+        const a = Math.PI + (i + 0.5) / 9 * Math.PI, top = V([Math.cos(a) * (A + 0.02), RING + 0.16, Math.sin(a) * (A + 0.02)]), bot = V([-Math.cos(a) * 0.6, 0.05, -0.15 + Math.sin(a) * 0.25]);
+        const m = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.34, 1, 14, 1, true), shaftM); between(m, bot, top); scene.add(m); shafts.push(m);
+      }
+      // ---- v2: mosaics (white until uncovered): on the north piers and in the east half-dome
+      const mos = part('mosaics');
+      for (const x of [-A, A]) mos.geo(K.roundedRect(0.5, 0.62, 0.03), [x, 1.75, -1.26], 'paper');
+      { const g = K.roundedRect(0.62, 0.5, 0.03); g.rotateY(-Math.PI / 2); mos.geo(g, [2.86, 3.05, -0.32], 'paper'); }
+      for (const m of mos.meshes) m.castShadow = false;
 
       // ================================================================ 5. THE PATHS of the accent
       run(poly([[HIPP.cx + HIPP.L / 2, 0.05, HIPP.cz - 0.2], [-5.5, 0.05, 7.0], [-4.2, 0.05, 4.2], [-2.0, 0.05, 1.9]]), ...T.riotRun, 0.06, B.second.e + 1.5);
@@ -1345,8 +1386,25 @@ const BEATS = [
       run(poly(Array.from({ length: 48 }, (_, i) => { const a = i / 48 * Math.PI * 2; return [Math.cos(a) * A, 0.06, Math.sin(a) * A]; }), true), ...T.plan.circle, 0.05, T.plan.off);
       run(poly([[0, 5.7, 0.4], [0.5, 3.0, 4.5], [1.2, 2.2, 8.0], [BLUE.cx, 4.1, BLUE.cz - 0.3]]), ...T.modelRun, 0.05, C('blue', 'y1847'));
       run(poly([[-14.2, 0.06, -6.5], [-3, 0.06, -8.4], [8, 0.06, -7.6], [13.6, 0.06, -2], [13.6, 0.06, 9], [11.6, 0.06, 15.2], [-3, 0.06, 15.3], [-14.6, 0.06, 13.8], [-15.2, 0.06, 3]], true), ...T.unesco, 0.06, B.today.s);
-      const fp1 = run(lines([[-3.6, 0.06, -1.45], [2.8, 0.06, -1.45], [2.8, 0.06, 1.45], [-3.6, 0.06, 1.45], [-3.6, 0.06, -1.45]]), T.close.footprints, T.close.footprints + 1.0, 0.04);
-      const fp2 = run(lines([[-4.6, 0.07, -1.9], [3.0, 0.07, -1.9], [3.0, 0.07, 1.9], [-4.6, 0.07, 1.9], [-4.6, 0.07, -1.9]]), T.close.footprints + 0.35, T.close.footprints + 1.35, 0.04);
+      const FPOFF = C('close', 'museum') + 1;
+      const fp1 = run(lines([[-3.6, 0.06, -1.45], [2.8, 0.06, -1.45], [2.8, 0.06, 1.45], [-3.6, 0.06, 1.45], [-3.6, 0.06, -1.45]]), T.close.footprints, T.close.footprints + 0.9, 0.05, FPOFF);
+      const fp2 = run(lines([[-4.6, 0.07, -1.9], [3.0, 0.07, -1.9], [3.0, 0.07, 1.9], [-4.6, 0.07, 1.9], [-4.6, 0.07, -1.9]]), T.close.footprints + 0.25, T.close.footprints + 1.15, 0.05, FPOFF);
+      run(lines([[-4.45, 0.08, -3.55], [3.95, 0.08, -3.55], [3.95, 0.08, 3.55], [-4.45, 0.08, 3.55], [-4.45, 0.08, -3.55]]), T.close.footprints + 0.5, T.close.footprints + 1.4, 0.05, FPOFF);
+      // v2: the capital's skeleton (main street, hippodrome, palace) in the first chapter
+      const sk = T.skeleton, skw = (i) => [K.lerp(sk[0], sk[1], i / 3.4), K.lerp(sk[0], sk[1], (i + 1.4) / 3.4)];
+      run(poly([[-6.6, 0.06, -9.2], [-6.6, 0.06, 0], [-6.6, 0.06, 3.5], [-5.7, 0.06, 6.3]]), ...skw(0), 0.06, C('first', 'called'));
+      run(poly([...arcPts(HIPP.cx - HIPP.L / 2 + HIPP.W / 2 + 0.2, HIPP.cz, HIPP.W / 2 + 0.25, Math.PI / 2, Math.PI * 1.5, 16).map(([x, z]) => [x, 0.4, z]), [HIPP.cx + HIPP.L / 2 + 0.1, 0.4, HIPP.cz - HIPP.W / 2 - 0.25], [HIPP.cx + HIPP.L / 2 + 0.1, 0.4, HIPP.cz + HIPP.W / 2 + 0.25]], true), ...skw(1), 0.05, C('first', 'called'));
+      run(lines([[3.2, 0.06, 6.6], [10.5, 0.06, 6.6], [10.5, 0.06, 14.8], [3.2, 0.06, 14.8], [3.2, 0.06, 6.6]]), ...skw(2), 0.06, C('first', 'called'));
+      // v2: Anthemius and Isidore's construction: square, diagonals, then the compass draws the inner and outer circles
+      const gOff = T.geom.off + 0.4;
+      run(lines([[-A, 0.05, -A], [A, 0.05, -A], [A, 0.05, A], [-A, 0.05, A], [-A, 0.05, -A]]), ...T.geom.square, 0.04, gOff);
+      run(lines([[-A, 0.05, -A], [A, 0.05, A]]), T.geom.diag[0], K.lerp(...T.geom.diag, 0.5), 0.035, gOff);
+      run(lines([[A, 0.05, -A], [-A, 0.05, A]]), K.lerp(...T.geom.diag, 0.5), T.geom.diag[1], 0.035, gOff);
+      const circ = (r, y) => poly(Array.from({ length: 64 }, (_, i) => { const a = i / 64 * Math.PI * 2; return [Math.cos(a) * r, y, Math.sin(a) * r]; }), true);
+      run(circ(A, 0.055), ...T.geom.inner, 0.04, gOff); run(circ(A * Math.SQRT2, 0.055), ...T.geom.outer, 0.04, gOff);
+      // v2: the crusader fleet sails in from the Golden Horn; the Ottoman army comes in from the land walls
+      [-6, -3, 0, 3, 6].forEach((x, i) => run(poly([[x * 1.2, 0.06, -10.7], [x * 0.9, 0.06, -8.0], [x * 0.55, 0.06, -5.0]]), T.fleet[0] + i * 0.35, T.fleet[1] - 0.6 + i * 0.12, 0.07, B.crusade.e));
+      [-7, -3.5, 0, 3.5, 7, 10].forEach((z, i) => run(poly([[-15.6, 0.06, z], [-11, 0.06, z * 0.75], [-6.8, 0.06, z * 0.4]]), T.conquest[0] + i * 0.18, T.conquest[1] - 0.4 + i * 0.1, 0.07, C('mosque', 'minarets')));
 
       // ================================================================ 6. LABELS (overlay, as the reference) and anchors
       const anchors = {
@@ -1356,6 +1414,8 @@ const BEATS = [
         ringN: [-0.6, RING + 0.2, -A - 0.05], halfE: [A + 0.9, YS + 1.2, -0.6], nave: [0, 0.05, -0.5], archW: [-A, YS + A + 0.1, 0], archE: [A, YS + A + 0.1, 0],
         city: [-9.5, 0.4, -4.5], woodMin: [-3.66, 3.9, 3.0], apse: [3.9, 1.0, 0.3], minSE: [3.95, 5.6, 3.9], obut: [2.75, 1.3, 3.9], blue: [BLUE.cx, 4.1, BLUE.cz],
         roundel: [-1.25, 2.95, -1.25], gallery: [1.2, 1.8, -3.3], unesco: [-15.2, 0.06, 3],
+        mese: [-6.6, 0.06, -3.0], compassA: [-A, 0.05, A], compassB: () => [hingeM.position.x, hingeM.position.y, hingeM.position.z], fleet: [0, 0.06, -8.6], wall: [-12.5, 0.06, 1.0],
+        fp1: [-3.6, 0.06, 1.45], fp2: [-4.6, 0.07, -1.9], fp3: [3.95, 0.08, 3.55], naveIn: [0, 0.6, -0.9], mosaic: [2.86, 3.05, -0.32],
       };
       const INK = '#1b1e22', pv = new THREE.Vector3();
       const px = (p, W, H) => { if (typeof p === 'function') p = p(); pv.set(p[0], p[1], p[2]).project(camera); return [(pv.x * 0.5 + 0.5) * W, (-pv.y * 0.5 + 0.5) * H]; };
@@ -1387,36 +1447,47 @@ const BEATS = [
         const dx = B2[0] - A2[0], dy = B2[1] - A2[1], dl = Math.hypot(dx, dy) || 1, nx = -dy / dl * 12, ny = dx / dl * 12;
         ctx.strokeStyle = INK; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(A2[0], A2[1]); ctx.lineTo(e[0], e[1]); ctx.stroke();
         for (const q of [A2, p >= 1 ? B2 : null]) if (q) { ctx.beginPath(); ctx.moveTo(q[0] - nx, q[1] - ny); ctx.lineTo(q[0] + nx, q[1] + ny); ctx.stroke(); }
-        if (p > 0.6) { ctx.globalAlpha = K.clamp((p - 0.6) / 0.3); ctx.font = '700 46px "Inter"'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; halo(ctx, text, (A2[0] + B2[0]) / 2 + side * nx * 3.6, (A2[1] + B2[1]) / 2 + side * ny * 3.6, 8); ctx.globalAlpha = 1; }
+        if (text && p > 0.6) { const ga = ctx.globalAlpha; ctx.globalAlpha = ga * K.clamp((p - 0.6) / 0.3); ctx.font = '700 46px "Inter"'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; halo(ctx, text, (A2[0] + B2[0]) / 2 + side * nx * 5.2, (A2[1] + B2[1]) / 2 + side * ny * 5.2, 10); ctx.globalAlpha = ga; }
       };
       const ruler = (ctx, t, W, H, yr) => {
-        const x0 = 170, x1 = W - 170, y = H - 72, X = (v) => K.lerp(x0, x1, (v - RULER.y0) / (RULER.y1 - RULER.y0));
+        const x0 = 170, x1 = W - 170, y = H - 92, X = (v) => K.lerp(x0, x1, (v - RULER.y0) / (RULER.y1 - RULER.y0));
         ctx.globalAlpha = 0.9; ctx.strokeStyle = INK; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x0, y); ctx.lineTo(x1, y); ctx.stroke();
-        ctx.font = '500 24px "IBM Plex Mono"'; ctx.textAlign = 'center'; ctx.textBaseline = 'top'; ctx.fillStyle = INK;
-        for (let v = 400; v <= 2000; v += 100) { const big = v % 400 === 0; ctx.beginPath(); ctx.moveTo(X(v), y - (big ? 10 : 5)); ctx.lineTo(X(v), y + (big ? 10 : 5)); ctx.stroke(); if (big) ctx.fillText(String(v), X(v), y + 16); }
+        ctx.font = '600 34px "IBM Plex Mono"'; ctx.textAlign = 'center'; ctx.textBaseline = 'top'; ctx.fillStyle = INK;
+        for (let v = 400; v <= 2000; v += 100) { const big = v % 400 === 0; ctx.beginPath(); ctx.moveTo(X(v), y - (big ? 10 : 5)); ctx.lineTo(X(v), y + (big ? 10 : 5)); ctx.stroke(); if (big) ctx.fillText(String(v), X(v), y + 18); }
         for (const er of ERAS) {
           const on = Math.max(...er.at.map((a) => K.seg(t, a, a + 0.4) * (1 - K.seg(t, a + (a > 300 ? 99 : 3.0), a + (a > 300 ? 99 : 3.6))))), xa = X(er.a), xb = X(Math.min(er.b, RULER.y1));
           ctx.globalAlpha = 0.9; ctx.fillStyle = on > 0 ? ACCENT : 'rgba(27,30,34,0.25)'; ctx.globalAlpha = 0.25 + 0.75 * on; ctx.fillRect(xa + 2, y - 22, xb - xa - 4, 8);
-          if (on > 0) { ctx.globalAlpha = on; ctx.font = '600 26px "IBM Plex Mono"'; ctx.textBaseline = 'bottom'; ctx.fillStyle = INK; const last = er.b >= RULER.y1, small = xb - xa < 110 && !last; ctx.textAlign = last ? 'right' : 'center'; ctx.fillText(er.name, last ? x1 + 14 : Math.max(x0 + 60, (xa + xb) / 2), y - (small ? 60 : 30)); if (small) { ctx.fillRect((xa + xb) / 2 - 1, y - 56, 2, 30); } ctx.textAlign = 'center'; }
+          if (on > 0) { ctx.globalAlpha = on; ctx.font = '600 34px "IBM Plex Mono"'; ctx.textBaseline = 'bottom'; ctx.fillStyle = INK; const last = er.b >= RULER.y1, small = xb - xa < 150 && !last; ctx.textAlign = last ? 'right' : 'center'; ctx.fillText(er.name, last ? x1 + 14 : Math.max(x0 + 60, (xa + xb) / 2), y - (small ? 72 : 30)); if (small) { ctx.fillRect((xa + xb) / 2 - 1, y - 68, 2, 42); } ctx.textAlign = 'center'; }
         }
         ctx.globalAlpha = 1;
         const mx = X(yr); ctx.fillStyle = ACCENT; ctx.beginPath(); ctx.arc(mx, y, 11, 0, 7); ctx.fill(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 3; ctx.stroke();
       };
-      const yearAt = (t) => { let v = YEARS[0][1]; for (const [a, y] of YEARS) if (t >= a) v = y; return v; };
       const yearNum = (s) => (s === 'TODAY' ? 2026 : parseInt(s, 10));
+      // v2: in a breather the year counts up to the next date, arriving as the voice returns
+      const rollAt = (t) => {
+        for (const br of BREATHS) {
+          if (t < br.t0 || t > br.t1 + 3) continue;
+          let i = 0; for (let k = 0; k < YEARS.length; k++) if (YEARS[k][0] <= br.t0) i = k;
+          const nx = YEARS[i + 1]; if (!nx || nx[0] < br.t1 || nx[0] > br.t1 + 12) return null;
+          const a = yearNum(YEARS[i][1]), b = yearNum(nx[1]); if (!(b > a + 3) || /s$/.test(YEARS[i][1]) || t >= nx[0]) return null;
+          return Math.round(K.lerp(a, b, seg(t, br.t0 + 1.5, br.t1, E.inOut)));
+        }
+        return null;
+      };
+      const yearAt = (t) => { const r = rollAt(t); if (r != null) return String(r); let v = YEARS[0][1]; for (const [a, y] of YEARS) if (t >= a) v = y; return v; };
       const yrTrack = K.track(YEARS.flatMap(([a, y], i) => (i === 0 ? [[a, yearNum(y)]] : [[a, yearNum(YEARS[i - 1][1])], [a + 0.8, yearNum(y), 'inOut']])).sort((p, q) => p[0] - q[0]));
 
       // ================================================================ 7. CAMERA: one slow continuous crane around the hill
       // keys: [azimuth deg (0 = from the south), elevation deg, distance, aim x, y, z, aperture]
-      const CAM = [[0, [-28, 9, 25, 0, 3.6, 0, 0.16]], [B.hook.e, [-16, 22, 34, -0.3, 2.4, 0.4, 0.16]], [B.first.s + 2, [-10, 27, 30, -0.5, 1.0, 0.2, 0.16]],
+      const CAM = [[0, [-28, 9, 25, 0, 3.8, 0, 0.16]], [B.hook.e, [-16, 22, 34, -0.3, 2.4, 0.4, 0.16]], [C('first', 'capital') + 1.0, [-6, 36, 46, -1.5, 0.4, 3.0, 0.15]], [C('first', 'great'), [-10, 27, 30, -0.5, 1.0, 0.2, 0.16]],
         [B.burn1.e, [0, 25, 27, -0.5, 1.1, 0.2, 0.15]], [C('second', 'hippodrome') - 1, [12, 32, 44, -4.0, 0.6, 4.6, 0.14]], [B.second.e, [18, 28, 36, -1.6, 1.0, 1.6, 0.15]],
-        [C('justinian', 'plan') - 2, [24, 52, 30, 0, 0.2, 0.2, 0.15]], [B.justinian.e, [22, 46, 29, 0, 0.6, 0.2, 0.15]], [C('build', 'inaug'), [10, 21, 33, 0, 2.6, 0, 0.16]],
+        [C('justinian', 'anthemius'), [22, 44, 25, 0, 0.6, 0.2, 0.14]], [C('justinian', 'plan') - 1, [24, 52, 28, 0, 0.2, 0.2, 0.15]], [B.justinian.e, [22, 46, 29, 0, 0.6, 0.2, 0.15]], [C('build', 'inaug'), [10, 21, 33, 0, 2.6, 0, 0.16]],
         [B.build.e, [2, 15, 30, 0, 2.9, 0, 0.16]], [C('structure', 'piers'), [0, 9, 25, 0, 2.9, 0, 0.12]], [C('structure', 'dome'), [-10, 12, 23, 0, 3.4, 0, 0.12]],
         [B.structure.e, [7, 14, 25, 0, 3.0, 0, 0.12]], [C('collapse', 'collapsed'), [2, 8, 20, 0, 4.0, 0, 0.11]], [B.collapse.e, [-8, 12, 23, 0, 3.8, 0, 0.12]],
-        [C('repairs', 'reinforced'), [14, 19, 30, 0, 2.9, 0, 0.14]], [B.crusade.s + 4, [32, 34, 46, -1.8, 1.4, 0.5, 0.15]], [B.crusade.e, [46, 24, 36, 0, 2.4, 0, 0.15]],
-        [C('mosque', 'minarets'), [36, 18, 34, 0, 2.6, 0.4, 0.15]], [C('blue', 'blue'), [14, 30, 54, 0.8, 1.6, 6.2, 0.14]], [C('blue', 'y1617') + 0.8, [10, 32, 54, 0.8, 1.6, 6.0, 0.14]], [C('blue', 'y1847') + 2, [2, 54, 30, 0, 1.4, 0, 0.14]],
-        [B.blue.e, [-14, 52, 28, 0, 1.6, 0, 0.14]], [C('museum', 'opened'), [-34, 25, 40, -3.2, 1.0, 1.6, 0.15]], [C('museum', 'unesco'), [-22, 44, 58, -1, 0.4, 3, 0.15]],
-        [B.today.s + 3, [-36, 24, 44, -1.2, 1.8, 1.0, 0.15]], [B.close.s, [-26, 17, 36, 0, 2.6, 0.5, 0.16]], [DURATION + 3, [-12, 27, 47, 0, 2.0, 2.4, 0.16]]];
+        [C('repairs', 'reinforced'), [14, 19, 30, 0, 2.9, 0, 0.14]], [BREATHS[4].t0 + 4, [24, 36, 48, 0, 0.6, -2.4, 0.15]], [C('crusade', 'sacked'), [30, 36, 48, -1.0, 0.8, -1.0, 0.15]], [B.crusade.e, [40, 26, 38, 0, 2.2, 0, 0.15]],
+        [C('mosque', 'ottoman'), [8, 32, 50, -5.0, 0.6, 1.0, 0.15]], [C('mosque', 'minarets'), [32, 18, 34, 0, 2.6, 0.4, 0.15]], [C('blue', 'blue'), [14, 30, 54, 0.8, 1.6, 6.2, 0.14]], [C('blue', 'y1617') + 0.8, [10, 32, 54, 0.8, 1.6, 6.0, 0.14]],
+        [C('blue', 'y1847') + 2.6, [-28, 9, 18.5, 0, 2.85, -0.7, 0.07]], [B.blue.e, [-32, 11, 19.5, 0, 2.9, -0.7, 0.07]], [C('museum', 'opened'), [-34, 26, 38, -3.6, 1.0, 1.6, 0.15]], [C('museum', 'unesco'), [-22, 48, 64, -0.5, 0.3, 2.5, 0.15]],
+        [B.today.s + 3, [-34, 26, 42, -2.6, 1.4, 1.4, 0.15]], [B.close.s, [-26, 20, 36, 0, 2.4, 0.5, 0.16]], [C('close', 'three'), [-18, 52, 30, -0.4, 0.3, 0.1, 0.14]], [C('close', 'museum'), [-16, 30, 40, 0, 2.0, 1.2, 0.16]], [DURATION + 3, [-12, 27, 47, 0, 2.0, 2.4, 0.16]]];
       const cam = K.path(CAM);
 
       // ================================================================ 8. UPDATE: the whole scene at time t
@@ -1437,10 +1508,11 @@ const BEATS = [
           const b1live = t >= T.b1.build[0] && t < T.b1.fall[1];
           b1.set(b1live ? b1h : -1, frontK(t, T.b1.build), seg(t, T.b1.fire, T.b1.fire + 0.6), 0, 0, t);
           b1roof.set(b1live ? b1h : -1, frontK(t, T.b1.build), seg(t, T.b1.roofFire, T.b1.roofFire + 0.5), 0, 0, t);
-          const b2live = t >= T.b2.build[0] && t < T.b2.fall[1], b2h = t < T.b2.fall[0] ? rise(t, T.b2.build, H.b2) : H.b2 * (1 - seg(t, T.b2.fall[0], T.b2.fall[1], E.in));
-          b2.set(b2live ? b2h : -1, frontK(t, T.b2.build), seg(t, T.b2.fire, T.b2.fire + 1.0), 0, 0, t);
+          const b2live = t >= T.b2.build[0] && t < T.b2.clear[1], b2h = t < T.b2.fall[0] ? rise(t, T.b2.build, H.b2) : t < T.b2.clear[0] ? K.lerp(H.b2, 0.35, seg(t, T.b2.fall[0], T.b2.fall[1], E.in)) : K.lerp(0.35, -0.05, seg(t, T.b2.clear[0], T.b2.clear[1], E.in));
+          const ember = 0.55 * seg(t, T.b2.fall[1] - 0.3, T.b2.fall[1]) * (1 - seg(t, T.b2.fall[1], T.b2.clear[0] + 0.3));   // the ruins smoulder
+          b2.set(b2live ? b2h : -1, frontK(t, T.b2.build), Math.max(seg(t, T.b2.fire, T.b2.fire + 1.0) * (1 - seg(t, T.b2.fall[1] - 0.3, T.b2.fall[1])), ember), 0, 0, t);
           hipp.set(99, 0, 0, seg(t, T.hipp[0], T.hipp[0] + 0.4) * (1 - seg(t, T.hipp[1], T.hipp[1] + 0.8)), 0, t);
-          const fireK = Math.max(seg(t, T.b1.fire, T.b1.fire + 0.6) * (1 - seg(t, T.b1.fall[1] - 0.4, T.b1.fall[1] + 0.3)), 0.6 * seg(t, T.b1.roofFire, T.b1.roofFire + 0.5) * (t < T.b1.fall[1] ? 1 : 0), seg(t, T.b2.fire, T.b2.fire + 1) * (1 - seg(t, T.b2.fall[1] - 0.5, T.b2.fall[1] + 0.3)));
+          const fireK = Math.max(seg(t, T.b1.fire, T.b1.fire + 0.6) * (1 - seg(t, T.b1.fall[1] - 0.4, T.b1.fall[1] + 0.3)), 0.6 * seg(t, T.b1.roofFire, T.b1.roofFire + 0.5) * (t < T.b1.fall[1] ? 1 : 0), seg(t, T.b2.fire, T.b2.fire + 1) * (1 - seg(t, T.b2.fall[1] - 0.5, T.b2.fall[1] + 0.3)), 0.45 * ember);
           fireLight.intensity = 9 * fireK * (0.85 + 0.15 * Math.sin(t * 11.0));
           // Justinian's church: either today's building (hook) or the build from 532, then the story of each part
           const J = t >= T.walls[0], built = (w, h) => (inHook ? hookCut(h) : J ? exists(rise(t, w, h)) : -1);
@@ -1466,9 +1538,9 @@ const BEATS = [
             if (t < T.dome1[0]) d1 = -1;
           }
           dome1.set(d1, frontK(t, T.dome1), d1fire, hiK(T.hi.dome), 0, t);
-          const d2h = inHook ? hookCut(H.dome2 + 0.05) : t >= T.dome2[0] ? rise(t, T.dome2, H.dome2 + 0.05, DOMEB - 0.02) : -1;
+          const d2h = inHook ? Math.min(hookCut(H.dome2 + 0.05), rise(t, T.hookDome, H.dome2 + 0.05, DOMEB - 0.02)) : t >= T.dome2[0] ? rise(t, T.dome2, H.dome2 + 0.05, DOMEB - 0.02) : -1;
           const d2hi = Math.max(r989 * 1, r1346 * 1, seg(t, T.close.dome, T.close.dome + 0.3) * (1 - seg(t, T.close.dome + 1.6, T.close.dome + 2.2)), 0.85 * seg(t, C('hook', 'dome') - L0, C('hook', 'dome') + 0.2) * (1 - seg(t, C('hook', 'survived'), C('hook', 'survived') + 0.6)));
-          dome2.set(d2h, inHook ? hookFront : frontK(t, T.dome2), 0, d2hi, r989 > 0.01 ? -1 : r1346 > 0.01 ? 1 : 0, t);
+          dome2.set(d2h, inHook ? Math.max(hookFront, frontK(t, T.hookDome)) : frontK(t, T.dome2), 0, d2hi, r989 > 0.01 ? -1 : r1346 > 0.01 ? 1 : 0, t);
           // Ottoman additions
           const mosqueEra = (t >= T.minarets[0] && t < T.hookOut[1] + 1e9) && !(t < B.mosque.s);
           MIN.forEach((P, i) => { const w = [T.minarets[0] + i * 0.55, T.minarets[0] + i * 0.55 + 1.3]; P.set(inHook ? hookCut(H.min) : t >= w[0] ? exists(rise(t, w, H.min)) : -1, inHook ? hookFront : frontK(t, w), 0, 0, 0, t); });
@@ -1478,20 +1550,35 @@ const BEATS = [
           roundels.set(-1);
           rdParts.forEach((P, i) => { const a = T.roundels[0] + i * 0.22; P.set(inHook || t >= a ? 99 : -1, 0, 0, inHook ? 0 : seg(t, a, a + 0.25) * (1 - seg(t, T.lid.close[0], T.lid.close[1])), 0, t); });
           // the section (south half away) and the lid (everything above the galleries away)
-          const secU = seg(t, T.section.open[0], T.section.open[1], E.inOut) * (1 - seg(t, T.section.close[0], T.section.close[1], E.inOut));
-          secS.constant = secU > 0 ? K.lerp(5.4, 0.0, secU) : 99;
           const lid = seg(t, T.lid.open[0], T.lid.open[1], E.inOut) * (1 - seg(t, T.lid.close[0], T.lid.close[1], E.inOut));
-          secTop.constant = lid > 0 ? K.lerp(9, 3.2, lid) : 99;
+          const secU = Math.max(lid, seg(t, T.section.open[0], T.section.open[1], E.inOut) * (1 - seg(t, T.section.close[0], T.section.close[1], E.inOut)));
+          secS.constant = secU > 0 ? K.lerp(5.4, 0.0, secU) : 99;
+          // v2 closing: the building is lifted off down to its floor plan ('three churches'), then grows back with the dome
+          const closeU = seg(t, T.close.down[0], T.close.down[1], E.inOut) * (1 - seg(t, T.close.up[0], T.close.up[1], E.inOut));
+          secTop.constant = closeU > 0 ? K.lerp(7, 0.3, closeU) : 99;
+          // light through the windows (structure beat and the interior view), the mosaics uncovered and covered again
+          const shK = (secS.constant < 1 ? 1 : 0) * Math.max(seg(t, T.shafts[0], T.shafts[0] + 0.8) * (1 - seg(t, T.shafts[1] - 1, T.shafts[1])), seg(t, T.lid.open[1] - 0.6, T.lid.open[1] + 0.6) * (1 - seg(t, T.lid.close[0] - 0.4, T.lid.close[0])));
+          shaftM.opacity = 0.17 * shK; for (const m of shafts) m.visible = shK > 0.01;
+          mos.set(inHook || J ? 99 : -1, 0, 0, seg(t, T.mosaics[0], T.mosaics[0] + 0.4) * (1 - seg(t, T.mosaics[1], T.mosaics[1] + 0.6)), 0, t);
+          // the compass: stands up, draws the inner circle, opens wider, draws the outer one, then lies away
+          const cOn = seg(t, T.geom.inner[0] - 1.2, T.geom.inner[0] - 0.4, E.out) * (1 - seg(t, T.geom.off - 0.2, T.geom.off + 0.4, E.in));
+          compass.visible = cOn > 0.01;
+          if (compass.visible) {
+            const r = K.lerp(A, A * Math.SQRT2, seg(t, T.geom.inner[1], T.geom.outer[0], E.inOut)), th = 2 * Math.PI * (t < T.geom.outer[0] ? seg(t, ...T.geom.inner) : seg(t, ...T.geom.outer));
+            const p0 = tB.set(0, 0.06, 0), p1 = tC.set(r * Math.cos(th), 0.06, r * Math.sin(th)), hh = Math.sqrt(Math.max(0.1, LEG * LEG - r * r / 4)) * cOn;
+            const hinge = new THREE.Vector3((p0.x + p1.x) / 2, hh + 0.06, (p0.z + p1.z) / 2);
+            hingeM.position.copy(hinge); between(legA, p0, hinge); between(legB, p1, hinge);
+          }
           // finial: cross from 537 (in the hook: today's crescent), crescent after 1453
           const domeTopY = DOMEB + (A + 0.06) * (d2h > DOMEB + 0.1 ? 0.78 : 0.4);
           const topY = d2h > DOMEB + 0.1 ? Math.min(d2h, H.dome2) : d1 > DOMEB ? Math.min(d1, H.dome1) : -9;
           const domeComplete = d2h >= H.dome2 - 0.02 || (d1 >= H.dome1 - 0.01 && d1fire === 0);
           const showCross = !inHook && t >= T.cross && t < T.crescent && domeComplete && t < T.dome1Fall[0] - 0.05 || (!inHook && t >= T.dome2[1] && t < T.crescent);
-          const showCres = (inHook && hk > 0.6) || (t >= T.crescent);
+          const showCres = (inHook && hk > 0.6 && t >= T.hookDome[1]) || (t >= T.crescent);
           const pop = (a) => K.clamp(E.outBack(K.clamp((t - a) / 0.35)), 0, 1.3);
           cross.visible = showCross; cres.visible = showCres;
           cross.position.set(0, domeTopY - 0.02, 0); cres.position.set(0, domeTopY - 0.02, 0);
-          cross.scale.setScalar(t < T.dome2[1] ? pop(T.cross) : pop(T.dome2[1])); cres.scale.setScalar(inHook ? 1 : pop(T.crescent));
+          cross.scale.setScalar(t < T.dome2[1] ? pop(T.cross) : pop(T.dome2[1])); cres.scale.setScalar(inHook ? pop(T.hookDome[1]) : pop(T.crescent));
           if (secS.constant < 1 || secTop.constant < DOMEB) { cross.visible = cres.visible = cross.visible && secTop.constant > DOMEB; }
           // the city: burns in the Nika riot (centre), sacked in 1204
           HOUSES.forEach((h, i) => {
@@ -1515,7 +1602,6 @@ const BEATS = [
           // conduits
           let live = null;
           for (const r of runs) { const u = K.seg(t, r.t0, r.t1); r.u.uHead.value = u * 1.001; r.u.uTime.value = t; r.mesh.visible = t >= r.t0 && t < r.tOff; if (t >= r.t0 && t < r.t1 && !r.curve.closed) live = [r, u]; }
-          fp1.visible = fp2.visible = true;
           if (live) { bead.position.copy(live[0].curve.getPointAt(live[1])); beadLight.position.copy(bead.position); beadLight.position.y += 0.4; }
           bead.visible = !!live; beadLight.intensity = live ? 1.2 : 0;
           // camera
@@ -1528,8 +1614,10 @@ const BEATS = [
           for (const l of LABELS) label(ctx, l, t, W, H2);
           // dimensions of the dome
           const dOn = 1 - seg(t, T.dims.off, T.dims.off + 0.4);
-          if (t > T.dims.d31 && dOn > 0) { ctx.globalAlpha = dOn; dimLine(ctx, [-A - 0.06, DOMEB + 0.05, 0.02], [A + 0.06, DOMEB + 0.05, 0.02], '31 m', seg(t, T.dims.d31, T.dims.d31 + 0.7), W, H2, -1); ctx.globalAlpha = dOn; }
-          if (t > T.dims.h55 && dOn > 0) { ctx.globalAlpha = dOn; dimLine(ctx, [A + 0.5, 0.03, 0.02], [A + 0.5, H.dome2, 0.02], '55 m', seg(t, T.dims.h55, T.dims.h55 + 0.8), W, H2, -1); ctx.globalAlpha = 1; }
+          if (t > T.dims.d31 && dOn > 0) { ctx.globalAlpha = dOn; dimLine(ctx, [-A - 0.06, RING - 0.2, 0.02], [A + 0.06, RING - 0.2, 0.02], '31 m', seg(t, T.dims.d31, T.dims.d31 + 0.7), W, H2, 1); ctx.globalAlpha = dOn; }
+          if (t > T.dims.h55 && dOn > 0) { ctx.globalAlpha = dOn; dimLine(ctx, [3.75, 0.03, 0.02], [3.75, H.dome2, 0.02], '55 m', seg(t, T.dims.h55, T.dims.h55 + 0.8), W, H2, 1); ctx.globalAlpha = 1; }
+          const sh = seg(t, T.shallow[0], T.shallow[0] + 0.6) * (1 - seg(t, T.shallow[1] - 0.4, T.shallow[1]));
+          if (sh > 0) { ctx.globalAlpha = sh; dimLine(ctx, [A + 0.3, DOMEB, 0.02], [A + 0.3, H.dome1, 0.02], '', seg(t, T.shallow[0], T.shallow[0] + 0.6), W, H2, 1); ctx.globalAlpha = 1; }
           // the old dome's profile while the new one rises
           const op = seg(t, T.oldProfile[0], T.oldProfile[0] + 0.5) * (1 - seg(t, T.oldProfile[1] - 0.6, T.oldProfile[1]));
           if (op > 0) {
@@ -1541,10 +1629,10 @@ const BEATS = [
           // title block, top right: what this is and the year
           const yr = yearAt(t), ta = 1;
           ctx.textAlign = 'right'; ctx.textBaseline = 'alphabetic'; ctx.fillStyle = INK; ctx.letterSpacing = '5px';
-          ctx.font = '600 30px "IBM Plex Mono"'; ctx.globalAlpha = 0.7 * ta; ctx.fillText('HAGIA SOPHIA · ISTANBUL', W - 64, 86);
+          ctx.font = '600 34px "IBM Plex Mono"'; ctx.globalAlpha = 0.75 * ta; ctx.fillText('HAGIA SOPHIA · ISTANBUL', W - 64, 86);
           ctx.letterSpacing = '0px'; ctx.font = '800 96px "Inter"'; ctx.globalAlpha = ta; ctx.fillText(yr, W - 60, 182);
           ctx.globalAlpha = 1;
-          ruler(ctx, t, W, H2, yrTrack(t));
+          ruler(ctx, t, W, H2, rollAt(t) ?? yrTrack(t));
           // chapter caption, top left: drawn in during each breather, gone a little after the voice returns
           BREATHS.forEach((br, i) => {
             const p = seg(t, br.t0 + 0.8, br.t0 + 1.6), q = 1 - seg(t, br.t1 + 1.5, br.t1 + 2.2); if (p <= 0 || q <= 0) return;
@@ -1561,18 +1649,34 @@ const BEATS = [
 
     sound(k) {
       const R = K.rng('hagia-sound'), lab = (l) => l.at + 0.35;
-      // a slow modal pad (D dorian-ish) under each breather: the only music, so it never sits on the voice
-      const CH = [['D3', 'A3', 'F4', 'C5'], ['Bb2', 'F3', 'D4', 'A4'], ['C3', 'G3', 'E4', 'D5'], ['A2', 'E3', 'C4', 'G4']];
+      // v2 music: a quiet pad under the whole piece (a chord per chapter, ducked under the voice in the mix), swelling in
+      // each breather; every breather also gets its own sound so no two feel the same
+      const CH = [['D3', 'A3', 'F4', 'C5'], ['Bb2', 'F3', 'D4', 'A4'], ['C3', 'G3', 'E4', 'D5'], ['A2', 'E3', 'C4', 'G4'], ['G2', 'D3', 'Bb3', 'F4'], ['F2', 'C3', 'A3', 'E4'], ['Bb2', 'F3', 'D4', 'C5'], ['C3', 'G3', 'Eb4', 'Bb4'], ['D3', 'A3', 'F4', 'A4'], ['D3', 'A3', 'D4', 'F4']];
+      const edges = [0, ...BREATHS.map((b) => b.t0), DURATION];
+      for (let i = 0; i + 1 < edges.length; i++) {
+        const t0 = edges[i], d = edges[i + 1] - t0 + 1.5, ch = CH[i % CH.length];
+        ch.forEach((n, j) => k.tone(t0, { f: n, type: 'triangle', dur: d, gain: 0.022, a: 2.5, hold: d - 5, bus: 'music', filter: 'lowpass', f2: 1100, pan: (j - 1.5) * 0.35, verb: 0.35 }));
+        k.tone(t0, { f: SOUND.hz(ch[0]) / 2, dur: d, gain: 0.035, a: 3, hold: d - 6, bus: 'music' });
+      }
       BREATHS.forEach((br, i) => {
-        const ch = CH[i % CH.length], d = br.t1 - br.t0 + 1.6;
-        ch.forEach((n, j) => k.tone(br.t0 + 0.3, { f: n, type: 'triangle', dur: d, gain: 0.05, a: 2.2, hold: d - 4.2, bus: 'music', filter: 'lowpass', f2: 1300, pan: (j - 1.5) * 0.3, verb: 0.35 }));
-        k.tone(br.t0 + 0.3, { f: SOUND.hz(ch[0]) / 2, dur: d, gain: 0.06, a: 2.5, hold: d - 4.5, bus: 'music' });
-        k.play('ding', br.t0 + 1.0, { f: ch[3], gain: 0.35, pan: -0.2 });
+        const ch = CH[(i + 1) % CH.length], d = br.t1 - br.t0;
+        ch.forEach((n, j) => k.tone(br.t0 + 0.2, { f: SOUND.hz(n) * 2, type: 'sine', dur: d, gain: 0.03, a: 2.4, hold: d - 4.6, bus: 'music', pan: (j - 1.5) * 0.4, verb: 0.5 }));
+        [0, 1, 2, 3].forEach((j) => k.tone(br.t0 + 1.0 + j * 0.45, { f: SOUND.hz(ch[j]) * 2, type: 'triangle', dur: 1.6, gain: 0.05, a: 0.01, verb: 0.45, pan: -0.3 + j * 0.2 }));   // an arpeggio opens each chapter
       });
-      // the closing: one long chord under the last lines, resolving after the last word
-      ['D3', 'A3', 'D4', 'F4', 'A4'].forEach((n, j) => k.tone(B.close.s - 0.2, { f: n, type: 'triangle', dur: DURATION - B.close.s + 0.4, gain: 0.03, a: 3, hold: DURATION - B.close.s - 4, bus: 'music', filter: 'lowpass', f2: 1200, pan: (j - 2) * 0.25, verb: 0.35 }));
+      // breather sounds, one per chapter
+      const BR = BREATHS;
+      k.play('whoosh', BR[0].t0 + 0.4, { dur: 3.2, top: 1200, gain: 0.5 });                                  // 1: today's building sinks
+      k.noise(BR[1].t0, { dur: 9, color: 'pink', filter: 'lowpass', f: 700, gain: 0.05, a: 1, hold: 6 });      // 2: embers
+      k.play('paper', BR[2].t0 + 3.5, { dur: 0.6, gain: 0.8 }); k.play('whoosh', BR[2].t0 + 3.6, { dur: 2.2, top: 2400, gain: 0.45 });   // 3: the page opens
+      k.play('sparkle', BR[3].t0 + 1.2, { gain: 0.6, n: 7 });                                                // 4: light in the dome
+      k.noise(BR[4].t0 + 1, { dur: 8.5, color: 'pink', filter: 'bandpass', f: [[0, 400], [4, 900], [8.5, 500]], q: 0.5, gain: 0.08, a: 2, hold: 4 });   // 5: the sea
+      k.withMinor(() => { for (let x = BR[5].t0 + 1.5; x < BR[5].t1 - 0.3; x += 0.12) k.play('count', x, { gain: 0.35 }); });   // 6: the years count up
+      k.withMinor(() => { for (let x = BR[6].t0 + 1.5; x < BR[6].t1 - 0.3; x += 0.12) k.play('count', x, { gain: 0.35 }); });   // 7: the years count up
+      k.withMinor(() => { for (let x = BR[7].t0 + 1.5; x < BR[7].t1 - 0.3; x += 0.12) k.play('count', x, { gain: 0.35 }); });   // 8: the years count up
+      k.play('bell', BR[8].t0 + 1.0, { f: 'D4', gain: 0.5 });                                                 // 9: the last chapter
       // hook: soft air on frame one; the eras tick in; the dome lands; the building sinks into the board
       k.noise(0, { dur: 2.4, color: 'pink', filter: 'bandpass', f: [[0, 1800], [2.4, 3800]], q: 1.2, gain: 0.05, a: 0.4, hold: 1.2, verb: 0.3 });
+      k.play('riser', T.hookDome[0], { dur: T.hookDome[1] - T.hookDome[0], gain: 0.5 }); k.play('ding', T.hookDome[1], { f: 'D6', gain: 0.45 });
       ['cathedral', 'mosque1', 'museum', 'mosque2'].forEach((c, i) => k.play('ding', C('hook', c) - L0, { f: ['D5', 'F5', 'A5', 'D6'][i], gain: 0.4 }));
       k.play('thud', C('hook', 'dome') - L0, { gain: 0.7 });
       k.play('whoosh', T.hookOut[0], { dur: T.hookOut[1] - T.hookOut[0], top: 1400, gain: 0.55 });
@@ -1590,6 +1694,21 @@ const BEATS = [
       k.noise(T.hipp[0], { dur: 5.5, color: 'brown', filter: 'bandpass', f: 380, q: 0.7, gain: 0.12, a: 1.2, hold: 2.5 });   // the crowd
       k.play('whoosh', T.riotRun[0], { dur: T.riotRun[1] - T.riotRun[0], top: 2000, gain: 0.5 });
       fire(T.b2.fire, T.b2.fall[1] + 1.0); k.play('impact', T.b2.fall[1] - 0.3, { gain: 0.9 });
+      // v2: the capital's skeleton, the geometry and the compass, the fleet, the conquest
+      k.play('stroke', T.skeleton[0], { dur: T.skeleton[1] - T.skeleton[0], material: 'marker', gain: 0.6 });
+      k.play('stroke', T.geom.square[0], { dur: T.geom.square[1] - T.geom.square[0], material: 'pencil', gain: 0.8 });
+      k.play('stroke', T.geom.diag[0], { dur: T.geom.diag[1] - T.geom.diag[0], material: 'pencil', gain: 0.8 });
+      k.play('tock', T.geom.inner[0] - 0.8, { f: 520, gain: 0.5 });
+      k.play('stroke', T.geom.inner[0], { dur: T.geom.inner[1] - T.geom.inner[0], material: 'chalk', gain: 0.8 });
+      k.play('stroke', T.geom.outer[0], { dur: T.geom.outer[1] - T.geom.outer[0], material: 'chalk', gain: 0.8 });
+      k.play('whoosh', T.fleet[0], { dur: T.fleet[1] - T.fleet[0], top: 1500, gain: 0.45 });
+      k.tone(T.fleet[0] + 1.0, { f: 'D3', type: 'sawtooth', dur: 2.2, gain: 0.05, a: 0.4, hold: 1.2, filter: 'lowpass', f2: 700, verb: 0.4 });   // a horn
+      for (let i = 0; i < 6; i++) k.play('thud', T.conquest[0] + i * 0.42, { f: 90, gain: 0.55 });             // drums
+      k.play('whoosh', T.conquest[0], { dur: T.conquest[1] - T.conquest[0], top: 1800, gain: 0.45 });
+      k.play('sparkle', T.shafts[0] + 0.2, { gain: 0.5, n: 6 }); k.play('sparkle', T.lid.open[1], { gain: 0.5, n: 6 });
+      [0, 1].forEach((i) => k.play('ding', T.mosaics[0] + i * 0.2, { f: ['E6', 'B6'][i], gain: 0.35 }));
+      k.play('whoosh', T.close.down[0], { dur: T.close.down[1] - T.close.down[0], top: 1400, gain: 0.4 });
+      k.play('riser', T.close.up[0], { dur: T.close.up[1] - T.close.up[0], gain: 0.45 });
       // the plan: a pencil draws the rectangle, then the circle
       k.play('stroke', T.plan.rect[0], { dur: T.plan.rect[1] - T.plan.rect[0], material: 'pencil', gain: 0.9 });
       k.play('stroke', T.plan.circle[0], { dur: T.plan.circle[1] - T.plan.circle[0], material: 'pencil', gain: 0.9 });

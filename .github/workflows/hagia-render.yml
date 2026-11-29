@@ -73,4 +73,4 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           TAG=hagia-sophia-render-${{ github.run_number }}
-          gh release create "$TAG" hagia_sophia_3d.mp4 --repo ${{ github.repository }} --target ${{ github.sha }} --prerelease --title "Hagia Sophia 3D (render ${{ github.run_number }})" --notes "8:02, 1920x1080, 30 fps, ${{ env.SAMPLES }} samples per frame."
+          gh release create "$TAG" hagia_sophia_3d.mp4 --repo ${{ github.repository }} --target ${{ github.sha }} --prerelease --title "Hagia Sophia 3D v2 (render ${{ github.run_number }})" --notes "8:02, 1920x1080, 30 fps, ${{ env.SAMPLES }} samples per frame."
